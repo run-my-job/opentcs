@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
 
     steps:
       - name: Check out repository
@@ -21,14 +21,16 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
       - name: Validate Gradle wrapper
-        uses: gradle/actions/wrapper-validation@94baf225fe0a508e581a564467443d0e2379123b # (=v4.3.0)
+        uses: 
+          gradle/actions/wrapper-validation@94baf225fe0a508e581a564467443d0e2379123b     # (=v4.3.0)
       - name: Cache Gradle packages
         uses: actions/cache@d4323d4df104b026a6aa633fdb11d772146be0bf # (=v4.2.2)
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', 
+            '**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
       - name: Build with Gradle
